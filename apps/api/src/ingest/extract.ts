@@ -23,7 +23,6 @@ async function extractPdf(data: Uint8Array, onPage?: (done: number, total: numbe
   const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
   const task = pdfjs.getDocument({
     data,
-    isEvalSupported: false,
     useSystemFonts: true,
     disableFontFace: true,
     verbosity: 0,

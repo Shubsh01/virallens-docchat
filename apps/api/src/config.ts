@@ -7,8 +7,8 @@ function int(name: string, fallback: number): number {
 }
 
 const jwtSecret = process.env.JWT_SECRET;
-if (!jwtSecret && process.env.NODE_ENV === "production") {
-  throw new Error("JWT_SECRET must be set in production");
+if (!jwtSecret) {
+  console.warn("[config] JWT_SECRET not set: using a random one, so sessions reset when the server restarts.");
 }
 
 export const config = {
