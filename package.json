@@ -1,0 +1,11 @@
+{
+  "name": "virallens-docchat",
+  "private": true,
+  "workspaces": ["apps/api", "apps/web"],
+  "scripts": {
+    "dev": "npm run dev --workspace api & npm run dev --workspace web",
+    "build": "npm run build --workspace api && npm run build --workspace web",
+    "test": "npm test --workspace api",
+    "typecheck": "npm run typecheck --workspace api && npx tsc --noEmit -p apps/web"
+  }
+}
