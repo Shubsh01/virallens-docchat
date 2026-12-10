@@ -13,7 +13,7 @@ if (!jwtSecret) {
 
 export const config = {
   port: int("PORT", 4000),
-  databaseUrl: process.env.DATABASE_URL ?? "postgres://docchat:docchat@localhost:5432/docchat",
+  databaseUrl: process.env.DATABASE_URL ?? "postgres://docchat:docchat@localhost:5433/docchat",
   // In dev a random secret is fine: sessions just reset on restart.
   jwtSecret: jwtSecret ?? randomBytes(32).toString("hex"),
   cookieSecure: process.env.COOKIE_SECURE === "true",

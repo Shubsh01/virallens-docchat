@@ -5,6 +5,9 @@ services:
       POSTGRES_USER: docchat
       POSTGRES_PASSWORD: docchat
       POSTGRES_DB: docchat
+    ports:
+      # exposed on localhost only, for running the API outside Docker during development
+      - "127.0.0.1:5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

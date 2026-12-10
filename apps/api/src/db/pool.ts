@@ -1,12 +1,7 @@
 import pg from "pg";
-import pgvector from "pgvector/pg";
 import { config } from "../config.js";
 
 export const pool = new pg.Pool({ connectionString: config.databaseUrl, max: 10 });
-
-pool.on("connect", async (client) => {
-  await pgvector.registerTypes(client);
-});
 
 export async function query<T extends pg.QueryResultRow = any>(text: string, params: unknown[] = []) {
   return pool.query<T>(text, params);
