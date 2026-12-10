@@ -30,7 +30,7 @@ export const config = {
   },
   rag: {
     // Chunks below this cosine similarity are not considered evidence.
-    minSimilarity: Number(process.env.RAG_MIN_SIMILARITY ?? 0.55),
+    minSimilarity: Number(process.env.RAG_MIN_SIMILARITY ?? 0.5),
     topK: int("RAG_TOP_K", 8),
   },
 };
