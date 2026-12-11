@@ -184,7 +184,7 @@ async function tick() {
       }
     }
   } catch (err) {
-    console.error("[ingest] worker loop error:", (err as Error).message);
+    console.error("[ingest] worker loop error:", (err as Error).message || (err as NodeJS.ErrnoException).code || String(err));
   } finally {
     running = false;
   }

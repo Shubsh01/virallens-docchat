@@ -12,7 +12,7 @@ You need Docker and one LLM API key. A free Google Gemini key works: get one at 
 
 ```bash
 cp .env.example .env        # then set GEMINI_API_KEY (or an Anthropic / OpenAI key) and JWT_SECRET
-docker compose up --build
+docker compose up --build        # set WEB_PORT=3100 in .env if port 3000 is taken
 ```
 
 Open <http://localhost:3000>. The first start downloads a ~35 MB embedding model into a Docker volume, so the first upload takes a few seconds longer.
