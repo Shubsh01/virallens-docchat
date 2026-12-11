@@ -40,10 +40,23 @@ async function postJson(url: string, headers: Record<string, string>, body: unkn
 }
 
 async function gemini(o: GenerateOptions): Promise<string> {
-  const { geminiKey, geminiModel } = config.llm;
+  const { geminiModel, geminiFallbackModel } = config.llm;
+  try {
+    return await geminiCall(geminiModel, o);
+  } catch (err) {
+    // Free-tier Gemini returns 503 "overloaded" in bursts; one other model usually has capacity.
+    const busy = err instanceof LlmError && (err.status === 429 || (err.status ?? 0) >= 500);
+    if (!busy || !geminiFallbackModel || geminiFallbackModel === geminiModel) throw err;
+    console.warn(`[llm] ${geminiModel} unavailable (${(err as LlmError).status}), trying ${geminiFallbackModel}`);
+    return geminiCall(geminiFallbackModel, o);
+  }
+}
+
+async function geminiCall(model: string, o: GenerateOptions): Promise<string> {
+  const { geminiKey } = config.llm;
   if (!geminiKey) throw new LlmError("GEMINI_API_KEY is not set");
   const data = await postJson(
-    `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent`,
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     { "x-goog-api-key": geminiKey },
     {
       systemInstruction: { parts: [{ text: o.system }] },

@@ -23,6 +23,7 @@ export const config = {
     provider: (process.env.LLM_PROVIDER ?? "gemini") as "gemini" | "anthropic" | "openai",
     geminiKey: process.env.GEMINI_API_KEY,
     geminiModel: process.env.GEMINI_MODEL ?? "gemini-2.5-flash",
+    geminiFallbackModel: process.env.GEMINI_FALLBACK_MODEL ?? "gemini-flash-latest",
     anthropicKey: process.env.ANTHROPIC_API_KEY,
     anthropicModel: process.env.ANTHROPIC_MODEL ?? "claude-sonnet-5-5",
     openaiKey: process.env.OPENAI_API_KEY,
